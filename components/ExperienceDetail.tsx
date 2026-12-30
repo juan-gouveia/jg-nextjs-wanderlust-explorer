@@ -1,8 +1,11 @@
 "use client";
 
 import { ArrowLeft, Heart, MapPin, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { getCategoryLabel } from "../data/categoryLabels";
 import type { Experience } from "../types";
+import BookingDialog from "./BookingDialog";
 import useFavorites from "../hooks/useFavorites";
 
 interface ExperienceDetailProps {
@@ -24,11 +27,14 @@ export default function ExperienceDetail({ experience }: ExperienceDetailProps) 
       </Link>
 
       <article className="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-        <div className="relative">
-          <img
+        <div className="relative h-64 sm:h-96">
+          <Image
             src={experience.imageUrl}
             alt={experience.name}
-            className="h-64 w-full object-cover sm:h-96"
+            fill
+            preload
+            sizes="(min-width: 1152px) 1104px, 100vw"
+            className="object-cover"
           />
           <button
             type="button"
@@ -52,7 +58,7 @@ export default function ExperienceDetail({ experience }: ExperienceDetailProps) 
         <div className="p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700">
-              {experience.category.name}
+              {getCategoryLabel(experience.category.name)}
             </span>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-amber-600">
               <Star aria-hidden="true" className="h-4 w-4 fill-current" />
@@ -78,12 +84,7 @@ export default function ExperienceDetail({ experience }: ExperienceDetailProps) 
               ${experience.price}
               <span className="text-sm font-normal text-slate-500"> / persona</span>
             </p>
-            <button
-              type="button"
-              className="h-11 rounded-lg bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2"
-            >
-              Reservar experiencia
-            </button>
+            <BookingDialog experience={experience} />
           </div>
         </div>
       </article>

@@ -3,6 +3,7 @@
 import { RotateCcw } from "lucide-react";
 import { ChangeEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { getCategoryLabel } from "../data/categoryLabels";
 import {
 	categories,
 	citiesByCountry,
@@ -68,7 +69,7 @@ export default function FilterBar() {
 						<option value="">Categorías</option>
 						{categories.map((option) => (
 							<option key={option} value={option}>
-								{option}
+								{getCategoryLabel(option)}
 							</option>
 						))}
 					</select>

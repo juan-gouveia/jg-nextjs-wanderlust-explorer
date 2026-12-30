@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { getCategoryLabel } from "../data/categoryLabels";
 import type { Experience } from "../types";
 
 interface ExperienceCardProps {
@@ -19,11 +21,13 @@ export default function ExperienceCard({
 
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-      <div className="relative">
-        <img
+      <div className="relative h-56">
+        <Image
           src={imageUrl}
           alt={name}
-          className="h-56 w-full object-cover"
+          fill
+          sizes="(min-width: 1152px) 368px, (min-width: 640px) 33vw, 100vw"
+          className="object-cover"
         />
 
         <button
@@ -46,7 +50,7 @@ export default function ExperienceCard({
       <div className="p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-700">
-            {category.name}
+            {getCategoryLabel(category.name)}
           </span>
 
           <span className="text-sm font-semibold text-amber-500">
