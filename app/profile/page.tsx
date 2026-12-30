@@ -5,8 +5,8 @@ import Link from "next/link";
 import useFavorites from "../../hooks/useFavorites";
 
 export default function ProfilePage() {
-	const { favoriteIds } = useFavorites();
-	const favoriteCount = favoriteIds.size;
+	const { favoriteIds, isHydrated } = useFavorites();
+	const favoriteCount = isHydrated ? favoriteIds.size : "…";
 
 	return (
 		<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">

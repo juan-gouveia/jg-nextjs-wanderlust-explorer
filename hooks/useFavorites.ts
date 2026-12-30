@@ -37,11 +37,21 @@ function parseFavoriteIds(snapshot: string) {
   return new Set<string>();
 }
 
+function subscribeToNothing() {
+  return () => {};
+}
+
 export default function useFavorites() {
   const favoritesSnapshot = useSyncExternalStore(
     subscribe,
     getFavoritesSnapshot,
     getServerSnapshot
+  );
+  // false en el servidor y en la hidratación; true cuando ya se puede leer localStorage.
+  const isHydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false
   );
   const favoriteIds = parseFavoriteIds(favoritesSnapshot);
 
@@ -63,6 +73,7 @@ export default function useFavorites() {
 
   return {
     favoriteIds,
+    isHydrated,
     toggleFavorite,
   };
 }
