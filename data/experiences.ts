@@ -39,7 +39,7 @@ export const MOCK_EXPERIENCES: Experience[] = [
     destination: { country: "Colombia", city: "Medellín" },
     price: 30,
     rating: 4.9,
-    imageUrl: "https://images.unsplash.com/photo-1599582217730-802ef62b9a71"
+    imageUrl: "https://images.unsplash.com/photo-1561991939-40829ee0b6cd"
   },
   {
     id: "exp-005",
@@ -329,7 +329,7 @@ export const MOCK_EXPERIENCES: Experience[] = [
     destination: { country: "España", city: "Sevilla" },
     price: 45,
     rating: 4.9,
-    imageUrl: "https://images.unsplash.com/photo-1562883676-8c7efa832e7b"
+    imageUrl: "https://images.unsplash.com/photo-1744698277059-e6fcda5c88ea"
   },
   {
     id: "exp-034",
@@ -349,7 +349,7 @@ export const MOCK_EXPERIENCES: Experience[] = [
     destination: { country: "Inglaterra", city: "Manchester" },
     price: 38,
     rating: 4.8,
-    imageUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2"
+    imageUrl: "https://images.unsplash.com/photo-1775120061216-42c575be9d3a"
   },
   {
     id: "exp-036",
@@ -609,7 +609,7 @@ export const MOCK_EXPERIENCES: Experience[] = [
     destination: { country: "Perú", city: "Cusco" },
     price: 40,
     rating: 4.9,
-    imageUrl: "https://images.unsplash.com/photo-1528164344705-47542687990d"
+    imageUrl: "https://images.unsplash.com/photo-1578314874366-1975eac6e32a"
   },
   {
     id: "exp-062",
@@ -809,7 +809,7 @@ export const MOCK_EXPERIENCES: Experience[] = [
     destination: { country: "España", city: "Sevilla" },
     price: 25,
     rating: 4.8,
-    imageUrl: "https://images.unsplash.com/photo-1562883676-8c7efa832e7b"
+    imageUrl: "https://images.unsplash.com/photo-1776083928944-f427c6f1f738"
   },
   {
     id: "exp-082",
@@ -839,7 +839,7 @@ export const MOCK_EXPERIENCES: Experience[] = [
     destination: { country: "Inglaterra", city: "Liverpool" },
     price: 35,
     rating: 4.9,
-    imageUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2"
+    imageUrl: "https://images.unsplash.com/photo-1643796903573-68834ffadcb6"
   },
   {
     id: "exp-085",

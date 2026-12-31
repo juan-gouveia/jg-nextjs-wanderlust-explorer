@@ -1,33 +1,37 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { getCategoryLabel } from "../data/categoryLabels";
 import type { Experience } from "../types";
+import ExperienceImage from "./ExperienceImage";
 
 interface ExperienceCardProps {
   experience: Experience;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  // Filtros del catálogo, para que el detalle pueda volver a ellos.
+  queryString?: string;
 }
 
 export default function ExperienceCard({
   experience,
   isFavorite,
   onToggleFavorite,
+  queryString,
 }: ExperienceCardProps) {
   const { id, name, description, category, destination, price, rating, imageUrl } =
     experience;
+  const detailUrl = queryString
+    ? `/experiences/${id}?${queryString}`
+    : `/experiences/${id}`;
 
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
       <div className="relative h-56">
-        <Image
+        <ExperienceImage
           src={imageUrl}
           alt={name}
-          fill
           sizes="(min-width: 1152px) 368px, (min-width: 640px) 33vw, 100vw"
-          className="object-cover"
         />
 
         <button
@@ -75,7 +79,7 @@ export default function ExperienceCard({
           </p>
 
           <Link
-            href={`/experiences/${id}`}
+            href={detailUrl}
             className="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
           >
             Ver detalles
