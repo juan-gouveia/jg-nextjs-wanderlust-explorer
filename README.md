@@ -55,6 +55,13 @@ Abre [http://localhost:3000](http://localhost:3000).
 - **Los favoritos se gestionan en un solo hook.** `useFavorites` los guarda en `localStorage` y mantiene sincronizados el catálogo, el detalle, los favoritos y el perfil, incluso entre pestañas.
 - **Los tipos evitan destinos imposibles.** TypeScript solo admite combinaciones válidas de país y ciudad, de modo que «Madrid, Perú» daría un error al compilar.
 
+## Retos y aprendizajes
+
+- **El proyecto funcionaba en desarrollo, pero el build fallaba.** El catálogo lee los filtros con `useSearchParams`, y Next.js no puede conocer la URL cuando genera la página por adelantado. Lo resolví envolviendo esa parte en `<Suspense>`. *Aprendizaje: ejecutar `next build` a menudo, no solo antes de publicar.*
+- **Los favoritos aparecían vacíos durante un instante.** El servidor no tiene acceso a `localStorage`, así que la página mostraba «Aún no tienes experiencias favoritas» aunque hubiera guardadas. `useFavorites` indica ahora cuándo se han podido leer y, hasta entonces, se muestra un estado de carga. *Aprendizaje: «vacío» y «todavía no lo sé» son estados distintos.*
+- **Una URL podía pedir una ciudad de otro país.** Los tipos protegen los datos del proyecto, pero no lo que alguien escribe en la dirección: `?country=Perú&city=Madrid` no daba resultados ni explicaba por qué. Ahora la página y los filtros validan la ciudad con la misma función. *Aprendizaje: TypeScript no valida los datos que llegan en ejecución.*
+- **Algunas fotos dejaron de existir.** Cuatro imágenes externas empezaron a devolver un error 404. Además de sustituirlas, creé un componente que muestra un aviso cuando una foto no carga. *Aprendizaje: todo recurso externo puede fallar, y la interfaz debe contar con ello.*
+
 ## Limitaciones
 
 - La reserva es simulada: muestra una confirmación, pero no se procesa nada.
