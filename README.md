@@ -1,5 +1,7 @@
 # Wanderlust
 
+[![CI](https://github.com/juan-gouveia/jg-nextjs-wanderlust-explorer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/juan-gouveia/jg-nextjs-wanderlust-explorer/actions/workflows/ci.yml)
+
 Web para descubrir y guardar experiencias de viaje en Perú, Colombia, España e Inglaterra, desde rutas de senderismo hasta visitas gastronómicas.
 
 *Travel experience finder with shareable filters and saved favourites, built with Next.js, React and TypeScript.*
@@ -45,7 +47,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 npm test
 ```
 
-Usan Vitest y Testing Library, y necesitan Node.js 22.22.2 o posterior.
+Usan Vitest y Testing Library, y necesitan Node.js 22.22.2 o posterior. GitHub Actions las ejecuta, junto con el lint y el build, en cada pull request.
 
 ## Cómo está organizado
 
