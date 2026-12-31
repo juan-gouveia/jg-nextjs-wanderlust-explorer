@@ -4,6 +4,8 @@ Web para descubrir y guardar experiencias de viaje en Perú, Colombia, España e
 
 *Travel experience finder with shareable filters and saved favourites, built with Next.js, React and TypeScript.*
 
+**[Ver la demo](https://wanderlust-explorer-jg.vercel.app)**
+
 ![Catálogo de Wanderlust filtrado por país y ciudad](docs/catalogo.png)
 
 > Es un proyecto de práctica de frontend. Las 100 experiencias y el perfil de usuario son ficticios, y no se procesan reservas.
