@@ -4,9 +4,7 @@
 
 Web para descubrir y guardar experiencias de viaje en Perú, Colombia, España e Inglaterra, desde rutas de senderismo hasta visitas gastronómicas.
 
-*Travel experience finder with shareable filters and saved favourites, built with Next.js, React and TypeScript.*
-
-**[Ver la demo](https://wanderlust-explorer-jg.vercel.app)**
+**[Ver la demo](https://wanderlust-explorer-jg.vercel.app)** · [Read in English](README.en.md)
 
 ![Recorrido por Wanderlust: filtrar por país y ciudad, guardar un favorito y reservar una experiencia](docs/demo.gif)
 
