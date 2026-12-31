@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowLeft, Heart, MapPin, Star } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { getCategoryLabel } from "../data/categoryLabels";
 import type { Experience } from "../types";
 import BookingDialog from "./BookingDialog";
+import ExperienceImage from "./ExperienceImage";
 import useFavorites from "../hooks/useFavorites";
 
 interface ExperienceDetailProps {
@@ -28,13 +28,11 @@ export default function ExperienceDetail({ experience }: ExperienceDetailProps) 
 
       <article className="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
         <div className="relative h-64 sm:h-96">
-          <Image
+          <ExperienceImage
             src={experience.imageUrl}
             alt={experience.name}
-            fill
             preload
             sizes="(min-width: 1152px) 1104px, 100vw"
-            className="object-cover"
           />
           <button
             type="button"

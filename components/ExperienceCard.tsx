@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { getCategoryLabel } from "../data/categoryLabels";
 import type { Experience } from "../types";
+import ExperienceImage from "./ExperienceImage";
 
 interface ExperienceCardProps {
   experience: Experience;
@@ -22,12 +22,10 @@ export default function ExperienceCard({
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
       <div className="relative h-56">
-        <Image
+        <ExperienceImage
           src={imageUrl}
           alt={name}
-          fill
           sizes="(min-width: 1152px) 368px, (min-width: 640px) 33vw, 100vw"
-          className="object-cover"
         />
 
         <button
