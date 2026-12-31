@@ -49,14 +49,13 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ## Decisiones técnicas
 
-- **Los filtros viven en la URL.** Así se conservan al recargar la página y se pueden enviar en un enlace.
+- **Los filtros viven en la URL.** Así se conservan al recargar la página y al volver del detalle de una experiencia, y se pueden enviar en un enlace.
 - **Los favoritos se gestionan en un solo hook.** `useFavorites` los guarda en `localStorage` y mantiene sincronizados el catálogo, el detalle, los favoritos y el perfil, incluso entre pestañas.
 - **Los tipos evitan destinos imposibles.** TypeScript solo admite combinaciones válidas de país y ciudad, de modo que «Madrid, Perú» daría un error al compilar.
 
 ## Limitaciones
 
 - La reserva es simulada: muestra una confirmación, pero no se procesa nada.
-- Al volver desde el detalle de una experiencia se pierden los filtros.
 - No hay pruebas automáticas.
 
 ## Autor

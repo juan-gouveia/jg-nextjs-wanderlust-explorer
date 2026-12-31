@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Heart, MapPin, Star } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { getCategoryLabel } from "../data/categoryLabels";
 import type { Experience } from "../types";
 import BookingDialog from "./BookingDialog";
@@ -16,10 +17,14 @@ export default function ExperienceDetail({ experience }: ExperienceDetailProps) 
   const { favoriteIds, toggleFavorite } = useFavorites();
   const isFavorite = favoriteIds.has(experience.id);
 
+  // El catálogo añade sus filtros a la URL del detalle; aquí se devuelven.
+  const queryString = useSearchParams().toString();
+  const backUrl = queryString ? `/experiences?${queryString}` : "/experiences";
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <Link
-        href="/experiences"
+        href={backUrl}
         className="inline-flex h-10 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-1"
       >
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />

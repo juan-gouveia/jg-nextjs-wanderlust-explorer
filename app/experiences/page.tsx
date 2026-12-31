@@ -100,6 +100,7 @@ function ExperiencesContent() {
               experience={experience}
               isFavorite={favoriteIds.has(experience.id)}
               onToggleFavorite={() => toggleFavorite(experience.id)}
+              queryString={searchParams.toString()}
             />
           ))}
         </div>

@@ -9,15 +9,21 @@ interface ExperienceCardProps {
   experience: Experience;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  // Filtros del catálogo, para que el detalle pueda volver a ellos.
+  queryString?: string;
 }
 
 export default function ExperienceCard({
   experience,
   isFavorite,
   onToggleFavorite,
+  queryString,
 }: ExperienceCardProps) {
   const { id, name, description, category, destination, price, rating, imageUrl } =
     experience;
+  const detailUrl = queryString
+    ? `/experiences/${id}?${queryString}`
+    : `/experiences/${id}`;
 
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
@@ -73,7 +79,7 @@ export default function ExperienceCard({
           </p>
 
           <Link
-            href={`/experiences/${id}`}
+            href={detailUrl}
             className="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
           >
             Ver detalles
