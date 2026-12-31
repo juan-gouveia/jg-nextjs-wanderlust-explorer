@@ -1,41 +1,64 @@
 # Wanderlust
 
-Plataforma para descubrir y guardar experiencias únicas alrededor del mundo: desde gastronomía hasta deportes extremos.
+Web para descubrir y guardar experiencias de viaje en Perú, Colombia, España e Inglaterra, desde rutas de senderismo hasta visitas gastronómicas.
 
-## ¿Con qué trabajaremos?
+*Travel experience finder with shareable filters and saved favourites, built with Next.js, React and TypeScript.*
 
-- SPA, React + Next.js, Tailwind, TypeScript, App Router
-- Mobile-first, responsiva
-- Catálogo mínimo de componentes:
-  + ExperienceCard
-  + SearchBar
-  + FilterBar
-  + Navbar
-- Hooks integrados y al menos *un hook personalizado*
+![Catálogo de Wanderlust filtrado por país y ciudad](docs/catalogo.png)
 
-## Referencias de diseño
+> Es un proyecto de práctica de frontend. Las 100 experiencias y el perfil de usuario son ficticios, y no se procesan reservas.
 
-- /design-references/civitatis-mobile-experience-cards.jpg
+## Qué se puede hacer
 
-## ¿Qué necesitamos?
+- **Buscar** experiencias por título, sin distinguir mayúsculas de minúsculas.
+- **Filtrar** por categoría, país y ciudad. Las ciudades disponibles dependen del país elegido.
+- **Compartir una búsqueda**: los filtros se guardan en la dirección de la página, por ejemplo `/experiences?country=España&city=Madrid`.
+- **Guardar favoritos**, que se conservan en el navegador al cerrar la página.
+- **Consultar el detalle** de cada experiencia y ver en el perfil cuántas has guardado.
 
-### / (Home/Inicio)
+![Detalle de una experiencia en Wanderlust](docs/detalle.png)
 
-- Navbar fijada arriba, permanente en todas las vistas
-  + Muestra estilos de enlace activo a través de usePathname
-  + Filtro hover/dropdown por Category (inicia sin selección)
-  + Filtro hover/dropdown por País -> Ciudad (CityByCountry)
-  + SearchBar para filtrar experiencias por título
-    * regex case-insensitive
-    * Filtros activos y búsqueda almacenan como query param en URL con useSearchParams y usePathname
-    * Al cargar página con query params existentes en la URL, inputs respectivos debe prerellenarse con los valores
-- Sección hero con botón "Muéstrame las experiencias" que revela /experiences
+![Favoritos de Wanderlust en el móvil](docs/favoritos-movil.png)
 
+## Tecnologías
 
+Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4, con iconos de Lucide.
 
-### Stop
+## Cómo ejecutarlo
 
-+ /experiences
-+ /experiences/[id]
-+ /favorites
-+ /profile
+Necesitas Node.js 20.9 o posterior. No hace falta configurar ninguna clave.
+
+```bash
+git clone https://github.com/juan-gouveia/jg-nextjs-wanderlust-explorer.git
+cd jg-nextjs-wanderlust-explorer
+npm install
+npm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000).
+
+## Cómo está organizado
+
+| Carpeta | Contenido |
+|---|---|
+| `app/` | Las páginas: inicio, `/experiences`, `/experiences/[id]`, `/favorites` y `/profile` |
+| `components/` | Navegación, buscador, filtros, tarjetas y detalle |
+| `hooks/` | `useFavorites`, que gestiona los favoritos |
+| `data/` | Las 100 experiencias de ejemplo, las opciones de los filtros y la traducción de las categorías |
+| `types/` | Tipos de TypeScript compartidos |
+
+## Decisiones técnicas
+
+- **Los filtros viven en la URL.** Así se conservan al recargar la página y se pueden enviar en un enlace.
+- **Los favoritos se gestionan en un solo hook.** `useFavorites` los guarda en `localStorage` y mantiene sincronizados el catálogo, el detalle, los favoritos y el perfil, incluso entre pestañas.
+- **Los tipos evitan destinos imposibles.** TypeScript solo admite combinaciones válidas de país y ciudad, de modo que «Madrid, Perú» daría un error al compilar.
+
+## Limitaciones
+
+- La reserva es simulada: muestra una confirmación, pero no se procesa nada.
+- Al volver desde el detalle de una experiencia se pierden los filtros.
+- No hay pruebas automáticas.
+
+## Autor
+
+Juan Gouveia · [GitHub](https://github.com/juan-gouveia)

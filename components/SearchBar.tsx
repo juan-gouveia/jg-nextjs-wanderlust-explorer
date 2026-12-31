@@ -26,9 +26,16 @@ export default function SearchBar() {
 		}
 
 		const queryString = params.toString();
-		const destination = pathname === "/experiences" ? pathname : "/experiences";
+		const destination = "/experiences";
+		const url = queryString ? `${destination}?${queryString}` : destination;
 
-		router.replace(queryString ? `${destination}?${queryString}` : destination);
+		// Si ya estamos en /experiences solo se actualiza la URL; si venimos de otra
+		// página se añade al historial para que "atrás" devuelva a la página anterior.
+		if (pathname === destination) {
+			router.replace(url);
+		} else {
+			router.push(url);
+		}
 	}
 
 	return (

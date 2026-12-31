@@ -22,7 +22,7 @@ export async function generateMetadata({
 	}
 
 	return {
-		title: `${experience.name} | Wanderlust`,
+		title: experience.name,
 		description: experience.description,
 	};
 }

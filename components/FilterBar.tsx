@@ -3,26 +3,13 @@
 import { RotateCcw } from "lucide-react";
 import { ChangeEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { MOCK_EXPERIENCES } from "../data/experiences";
-
-const categories = [
-	...new Set(MOCK_EXPERIENCES.map((experience) => experience.category.name)),
-];
-const countries = [
-	...new Set(MOCK_EXPERIENCES.map((experience) => experience.destination.country)),
-];
-const citiesByCountry = Object.fromEntries(
-	countries.map((country) => [
-		country,
-		[
-			...new Set(
-				MOCK_EXPERIENCES.filter(
-					(experience) => experience.destination.country === country
-				).map((experience) => experience.destination.city)
-			),
-		],
-	])
-);
+import { getCategoryLabel } from "../data/categoryLabels";
+import {
+	categories,
+	citiesByCountry,
+	countries,
+	getValidCity,
+} from "../data/filterOptions";
 
 export default function FilterBar() {
 	const pathname = usePathname();
@@ -32,8 +19,8 @@ export default function FilterBar() {
 	const country = searchParams.get("country") ?? "";
 	const city = searchParams.get("city") ?? "";
 	const cities = citiesByCountry[country] ?? [];
-	const selectedCity = cities.some((option) => option === city) ? city : "";
-	const hasActiveFilters = Boolean(category || country || city);
+	const selectedCity = getValidCity(country, city);
+	const hasActiveFilters = Boolean(category || country || selectedCity);
 
 	function updateParams(updates: Record<string, string>) {
 		const params = new URLSearchParams(searchParams.toString());
@@ -82,7 +69,7 @@ export default function FilterBar() {
 						<option value="">Categorías</option>
 						{categories.map((option) => (
 							<option key={option} value={option}>
-								{option}
+								{getCategoryLabel(option)}
 							</option>
 						))}
 					</select>

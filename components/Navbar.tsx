@@ -53,7 +53,7 @@ export default function Navbar() {
                 : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900"
             )}
           >
-            Experiences
+            Experiencias
           </Link>
         </div>
 
@@ -61,7 +61,7 @@ export default function Navbar() {
           <div className="group relative">
             <Link
               href="/favorites"
-              aria-label="Favorites"
+              aria-label="Favoritos"
               aria-current={isActive("/favorites") ? "page" : undefined}
               className={cn(
                 "flex h-10 w-10 items-center justify-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
@@ -73,14 +73,14 @@ export default function Navbar() {
               <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
             </Link>
             <span className="pointer-events-none absolute right-0 top-full z-10 mt-2 hidden whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow-sm md:group-hover:block md:group-focus-within:block">
-              Favorites
+              Favoritos
             </span>
           </div>
 
           <div className="group relative">
             <Link
               href="/profile"
-              aria-label="Profile"
+              aria-label="Perfil"
               aria-current={isActive("/profile") ? "page" : undefined}
               className={cn(
                 "flex h-10 w-10 items-center justify-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
@@ -92,7 +92,7 @@ export default function Navbar() {
               <UserRound aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
             </Link>
             <span className="pointer-events-none absolute right-0 top-full z-10 mt-2 hidden whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow-sm md:group-hover:block md:group-focus-within:block">
-              Profile
+              Perfil
             </span>
           </div>
         </div>

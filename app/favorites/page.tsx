@@ -6,7 +6,7 @@ import { MOCK_EXPERIENCES } from "../../data/experiences";
 import useFavorites from "../../hooks/useFavorites";
 
 export default function FavoritesPage() {
-	const { favoriteIds, toggleFavorite } = useFavorites();
+	const { favoriteIds, isHydrated, toggleFavorite } = useFavorites();
 	const favoriteExperiences = MOCK_EXPERIENCES.filter((experience) =>
 		favoriteIds.has(experience.id)
 	);
@@ -22,7 +22,11 @@ export default function FavoritesPage() {
 				</p>
 			</header>
 
-			{favoriteExperiences.length === 0 ? (
+			{!isHydrated ? (
+				<p className="py-12 text-center text-lg font-semibold text-slate-600">
+					Cargando...
+				</p>
+			) : favoriteExperiences.length === 0 ? (
 				<div className="py-12 text-center">
 					<p className="text-lg font-semibold text-slate-600">
 						Aún no tienes experiencias favoritas.

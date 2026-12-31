@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ExperienceCard from "../../components/ExperienceCard";
 import FilterBar from "../../components/FilterBar";
 import { MOCK_EXPERIENCES } from "../../data/experiences";
+import { getValidCity } from "../../data/filterOptions";
 import useFavorites from "../../hooks/useFavorites";
 import type { Experience } from "../../types";
 
@@ -24,20 +25,44 @@ function useExperiences() {
   return { experiences, isLoading };
 }
 
+function LoadingMessage() {
+  return (
+    <p className="py-12 text-center text-lg font-semibold text-slate-600">
+      Cargando...
+    </p>
+  );
+}
+
+// useSearchParams() necesita un <Suspense> para que el build pueda prerenderizar la página.
 export default function ExperiencesPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <LoadingMessage />
+        </main>
+      }
+    >
+      <ExperiencesContent />
+    </Suspense>
+  );
+}
+
+function ExperiencesContent() {
   const searchParams = useSearchParams();
-  const search = searchParams.get("search")?.toLowerCase().trim() ?? "";
-  const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const search = searchParams.get("search")?.trim() ?? "";
+  const normalizedSearch = search.toLowerCase();
   const category = searchParams.get("category") ?? "";
   const country = searchParams.get("country") ?? "";
-  const city = searchParams.get("city") ?? "";
+  const city = getValidCity(country, searchParams.get("city") ?? "");
 
   const { experiences, isLoading } = useExperiences();
   const { favoriteIds, toggleFavorite } = useFavorites();
 
   const filteredExperiences = experiences.filter((experience) => {
     const matchesSearch =
-      !search || new RegExp(escapedSearch, "i").test(experience.name);
+      !normalizedSearch ||
+      experience.name.toLowerCase().includes(normalizedSearch);
     const matchesCategory = !category || experience.category.name === category;
     const matchesCountry = !country || experience.destination.country === country;
     const matchesCity = !city || experience.destination.city === city;
@@ -62,9 +87,7 @@ export default function ExperiencesPage() {
       <FilterBar />
 
       {isLoading ? (
-        <p className="py-12 text-center text-lg font-semibold text-slate-600">
-          Cargando...
-        </p>
+        <LoadingMessage />
       ) : filteredExperiences.length === 0 ? (
         <p className="py-12 text-center text-lg font-semibold text-slate-600">
           No se encontraron coincidencias
