@@ -39,6 +39,14 @@ npm run dev
 
 Abre [http://localhost:3000](http://localhost:3000).
 
+### Pruebas
+
+```bash
+npm test
+```
+
+Usan Vitest y Testing Library, y necesitan Node.js 22.22.2 o posterior.
+
 ## Cómo está organizado
 
 | Carpeta | Contenido |
@@ -65,7 +73,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 ## Limitaciones
 
 - La reserva es simulada: muestra una confirmación, pero no se procesa nada.
-- No hay pruebas automáticas.
+- Las pruebas automáticas cubren los favoritos y la validación de la ciudad, no la interfaz completa.
 
 ## Autor
 
